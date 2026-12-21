@@ -1,0 +1,38 @@
+# Lets "Deploy to Render" set up Bellringer in a few clicks. Products and sign-ups are kept on a
+# disk, which needs one of Render's paid plans. After it starts, set BELLRINGER_PUBLIC_URL to the
+# address Render gives you, and the SMTP settings for your mail server.
+services:
+  - type: web
+    name: bellringer
+    runtime: node
+    plan: starter
+    buildCommand: echo "Nothing to build"
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: bellringer-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: BELLRINGER_PASSWORD
+        generateValue: true
+      - key: BELLRINGER_SECRET
+        generateValue: true
+      - key: BELLRINGER_DATA_DIR
+        value: /var/data
+      - key: BELLRINGER_TRUST_PROXY
+        value: "1"
+      - key: BELLRINGER_PUBLIC_URL
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false

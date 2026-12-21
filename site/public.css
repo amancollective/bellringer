@@ -1,0 +1,17 @@
+@font-face { font-family: 'Geist'; src: url('/fonts/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Albert Sans'; src: url('/fonts/albert-sans.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-content: center; gap: 14px; padding: 24px; background: #FFF9E8; color: #5E4526; font: 16px/1.55 'Geist', system-ui, sans-serif; }
+.box { width: min(440px, 100%); background: #fff; border: 1px solid #F0E2BF; border-radius: 16px; padding: 28px; }
+h1 { font-family: 'Albert Sans', system-ui, sans-serif; color: #3B2405; font-size: 26px; line-height: 1.15; margin: 0 0 12px; }
+p { margin: 0 0 12px; }
+.store { color: #8A6E48; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+form { display: grid; gap: 10px; }
+label { font-weight: 600; color: #3B2405; font-size: 14px; }
+input { font: inherit; padding: 11px 12px; border: 1px solid #E0CB98; border-radius: 9px; background: #fff; color: #3B2405; }
+input:focus { outline: 2px solid #7A4B12; outline-offset: 1px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.btn { display: inline-block; font: inherit; font-weight: 600; text-decoration: none; text-align: center; padding: 11px 18px; border: 0; border-radius: 9px; background: #7A4B12; color: #fff; cursor: pointer; }
+.small { font-size: 13.5px; color: #8A6E48; }
+.bad { color: #B3401F; font-weight: 600; }
+.by { text-align: center; font-size: 13px; color: #8A6E48; margin: 0; }
